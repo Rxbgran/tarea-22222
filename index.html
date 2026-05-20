@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explora Valle del Cauca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARIABLES ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+:root{
+  --bg:#0a0c10;
+  --bg2:#111520;
+  --card:#141824;
+  --border:#1e2535;
+  --accent:#e8b84b;
+  --accent2:#c0392b;
+  --text:#f0ede6;
+  --text2:#9aa0b4;
+  --green:#2ecc71;
+  --radius:16px;
+  --shadow:0 8px 32px rgba(0,0,0,0.5);
+}
+
+body.light{
+  --bg:#f2ede4;
+  --bg2:#e8e0d0;
+  --card:#ffffff;
+  --border:#d5c9b5;
+  --text:#1a1612;
+  --text2:#6b5e4e;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+
+/* ===== SKIP LINK (ACCESIBILIDAD) ===== */
+.skip-link{
+  position:absolute;left:-9999px;top:0;
+  background:var(--accent);color:#000;padding:8px 16px;
+  font-weight:700;z-index:9999;border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+  background:
+    linear-gradient(160deg,rgba(10,12,16,0.85) 0%,rgba(10,12,16,0.6) 100%),
+    url('https://www.parquesnacionales.gov.co/wp-content/uploads/2025/04/PNN-FARALLONES-DE-CALI-FOTO-CRISTHIAN-ALFONSO-PIMIENTO-ORDON%CC%83EZ-10.jpg') center/cover no-repeat;
+  position:relative;
+  padding:40px 20px;
+}
+
+.hero::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:120px;
+  background:linear-gradient(transparent,var(--bg));
+  pointer-events:none;
+}
+
+.hero-badge{
+  display:inline-block;
+  background:rgba(232,184,75,0.15);
+  border:1px solid rgba(232,184,75,0.4);
+  color:var(--accent);
+  padding:6px 18px;
+  border-radius:999px;
+  font-size:13px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+  animation:fadeDown .8s ease both;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:900;
+  line-height:1.05;
+  margin-bottom:20px;
+  animation:fadeDown .8s .15s ease both;
+}
+
+.hero h1 span{color:var(--accent);}
+
+.hero p{
+  font-size:clamp(1rem,2vw,1.2rem);
+  color:var(--text2);
+  max-width:520px;
+  line-height:1.7;
+  margin-bottom:36px;
+  animation:fadeDown .8s .3s ease both;
+}
+
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  animation:fadeDown .8s .45s ease both;
+}
+
+.btn{
+  padding:14px 32px;
+  border-radius:999px;
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;font-weight:500;
+  cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,background .2s;
+  border:none;
+  display:inline-flex;align-items:center;gap:8px;
+}
+
+.btn-primary{background:var(--accent);color:#0a0c10;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,184,75,0.35);}
+
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+/* ===== NAV ===== */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:68px;
+  background:rgba(10,12,16,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:background .4s;
+}
+
+body.light nav{background:rgba(242,237,228,0.9);}
+
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:700;
+  color:var(--accent);
+  text-decoration:none;
+  letter-spacing:-0.5px;
+}
+
+.nav-links{display:flex;gap:4px;align-items:center;}
+
+.nav-links a{
+  color:var(--text2);
+  text-decoration:none;
+  font-size:14px;font-weight:500;
+  padding:8px 14px;
+  border-radius:8px;
+  transition:color .2s,background .2s;
+}
+
+.nav-links a:hover{color:var(--text);background:var(--border);}
+
+.nav-actions{display:flex;gap:8px;align-items:center;}
+
+.icon-btn{
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  width:38px;height:38px;
+  border-radius:10px;
+  cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s,transform .2s;
+}
+.icon-btn:hover{border-color:var(--accent);transform:scale(1.05);}
+
+/* ===== SECCIONES ===== */
+.section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+
+.section-header{margin-bottom:48px;}
+.section-label{
+  display:inline-block;
+  color:var(--accent);
+  font-size:12px;letter-spacing:3px;
+  text-transform:uppercase;font-weight:500;
+  margin-bottom:12px;
+}
+
+.section-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:700;line-height:1.15;
+}
+
+.section-header p{color:var(--text2);margin-top:12px;font-size:1rem;line-height:1.7;max-width:560px;}
+
+/* ===== TABS ===== */
+.tabs{
+  display:flex;gap:6px;flex-wrap:wrap;
+  margin-bottom:32px;
+  background:var(--bg2);
+  padding:6px;border-radius:14px;
+  width:fit-content;
+}
+
+.tab{
+  padding:10px 22px;border:none;cursor:pointer;
+  background:transparent;color:var(--text2);
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  border-radius:10px;transition:all .25s;
+}
+.tab.active,.tab:hover{background:var(--card);color:var(--accent);box-shadow:var(--shadow);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fadeIn .4s ease;}
+
+/* ===== GRID DE CARDS ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:24px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow);
+  border-color:rgba(232,184,75,0.3);
+}
+
+.card-img{
+  width:100%;height:200px;
+  object-fit:cover;display:block;
+  transition:transform .4s;
+}
+.card:hover .card-img{transform:scale(1.04);}
+.card-img-wrap{overflow:hidden;position:relative;}
+
+.card-badge{
+  position:absolute;top:12px;right:12px;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(8px);
+  color:var(--accent);
+  font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:999px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+
+.card-body{padding:20px;}
+
+.card-body h4{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;margin-bottom:6px;
+}
+
+.card-body p{color:var(--text2);font-size:14px;line-height:1.6;margin-bottom:14px;}
+
+/* ===== RESEÑAS ===== */
+.reviews{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+
+.review{
+  background:var(--bg2);
+  border-radius:10px;padding:12px 14px;
+  font-size:13px;line-height:1.5;
+}
+.review-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.review-name{font-weight:600;font-size:12px;color:var(--accent);}
+.stars{color:#f4c430;font-size:12px;letter-spacing:1px;}
+.review p{color:var(--text2);}
+
+/* ===== RATING BADGE ===== */
+.rating-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(232,184,75,0.12);
+  border:1px solid rgba(232,184,75,0.25);
+  color:var(--accent);
+  font-size:12px;font-weight:600;
+  padding:4px 10px;border-radius:999px;margin-bottom:14px;
+}
+
+/* ===== MAPA ===== */
+.map-container{
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.map-container iframe{display:block;width:100%;height:400px;border:none;}
+
+/* ===== RUTAS CARDS ===== */
+.rutas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:18px;margin-bottom:32px;
+}
+
+.ruta-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:20px;
+  display:flex;flex-direction:column;gap:8px;
+  transition:border-color .2s,transform .2s;
+}
+.ruta-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+
+.ruta-icon{font-size:2rem;margin-bottom:4px;}
+.ruta-card h4{font-family:'Playfair Display',serif;font-size:1rem;}
+.ruta-card p{color:var(--text2);font-size:13px;line-height:1.5;}
+.ruta-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.ruta-tag{
+  font-size:11px;font-weight:600;
+  padding:3px 10px;border-radius:999px;
+  background:rgba(232,184,75,0.1);color:var(--accent);
+  border:1px solid rgba(232,184,75,0.2);
+}
+
+/* ===== SEARCH ===== */
+.search-wrap{
+  position:relative;max-width:480px;margin-bottom:36px;
+}
+.search-wrap input{
+  width:100%;padding:14px 20px 14px 48px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:999px;color:var(--text);
+  font-family:'DM Sans',sans-serif;font-size:15px;
+  outline:none;transition:border-color .2s;
+}
+.search-wrap input:focus{border-color:var(--accent);}
+.search-wrap input::placeholder{color:var(--text2);}
+.search-icon{
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-size:18px;color:var(--text2);pointer-events:none;
+}
+
+/* ===== STATS ===== */
+.stats-bar{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:48px;
+}
+.stat{text-align:center;}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:var(--accent);
+}
+.stat-label{font-size:13px;color:var(--text2);margin-top:2px;}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:40px;
+  text-align:center;
+}
+.footer-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:700;color:var(--accent);
+  margin-bottom:12px;
+}
+footer p{color:var(--text2);font-size:14px;line-height:1.7;}
+.footer-links{display:flex;gap:20px;justify-content:center;margin:20px 0;flex-wrap:wrap;}
+.footer-links a{color:var(--text2);text-decoration:none;font-size:14px;transition:color .2s;}
+.footer-links a:hover{color:var(--accent);}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-overlay.open{display:flex;animation:fadeIn .3s ease;}
+.modal{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;max-width:540px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  position:relative;
+}
+.modal-img{width:100%;height:240px;object-fit:cover;border-radius:20px 20px 0 0;display:block;}
+.modal-body{padding:28px;}
+.modal-body h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:8px;}
+.modal-body p{color:var(--text2);line-height:1.7;margin-bottom:16px;}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:rgba(0,0,0,0.5);color:#fff;border:none;
+  width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close:hover{background:var(--accent2);}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);padding:14px 22px;border-radius:12px;
+  font-size:14px;box-shadow:var(--shadow);
+  transform:translateY(80px);opacity:0;
+  transition:transform .35s,opacity .35s;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ===== BACK TO TOP ===== */
+#back-top{
+  position:fixed;bottom:24px;left:24px;z-index:200;
+  background:var(--accent);color:#0a0c10;
+  border:none;width:42px;height:42px;border-radius:50%;
+  cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(232,184,75,0.35);
+  opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;
+}
+#back-top.visible{opacity:1;pointer-events:all;}
+#back-top:hover{transform:scale(1.1);}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{
+  from{opacity:0;}to{opacity:1;}
+}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ===== TRANSLATE GOOGLE HIDE ===== */
+.goog-te-banner-frame.skiptranslate{display:none!important;}
+body{top:0!important;}
+#google_translate_element{display:none;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .section{padding:60px 20px;}
+  .hero h1{font-size:2.8rem;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+    <img src="" alt="" id="modal-img" class="modal-img">
+    <div class="modal-body">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <div id="modal-reviews"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
+
+<!-- GOOGLE TRANSLATE -->
+<div id="google_translate_element"></div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Navegación principal">
+  <a href="#main" class="nav-logo">Explora Valle</a>
+  <div class="nav-links">
+    <a href="#lugares">Lugares</a>
+    <a href="#gastronomia">Gastronomía</a>
+    <a href="#cultura">Cultura</a>
+    <a href="#rutas">Rutas</a>
+  </div>
+  <div class="nav-actions">
+    <button class="icon-btn" onclick="translatePage()" title="Traducir al inglés" aria-label="Traducir página">🌐</button>
+    <button class="icon-btn" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro" id="theme-btn">☀️</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" role="banner">
+  <div class="hero-badge">🌿 Valle del Cauca · Colombia</div>
+  <h1>Descubre el <span>Valle</span></h1>
+  <p>Naturaleza exuberante, gastronomía única y la capital mundial de la salsa. Una experiencia que no olvidarás.</p>
+  <div class="hero-btns">
+    <a href="#lugares" class="btn btn-primary">🗺️ Explorar ahora</a>
+    <a href="#rutas" class="btn btn-outline">📍 Ver rutas</a>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+<!-- STATS -->
+<div class="section" style="padding-bottom:0;">
+  <div class="stats-bar reveal" aria-label="Estadísticas de destino">
+    <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Destinos</div></div>
+    <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Calificación promedio</div></div>
+    <div class="stat"><div class="stat-num">500k+</div><div class="stat-label">Turistas al año</div></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-label">Capital mundial de la salsa</div></div>
+  </div>
+</div>
+
+<!-- LUGARES -->
+<section id="lugares" class="section" aria-labelledby="lugares-title">
+  <div class="section-header reveal">
+    <span class="section-label">🏞 Destinos</span>
+    <h2 id="lugares-title">Lugares Turísticos</h2>
+    <p>Explora los rincones más hermosos del Valle del Cauca, desde la naturaleza hasta la historia.</p>
+  </div>
+
+  <div class="search-wrap reveal" role="search">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input type="search" id="search-input" placeholder="Buscar lugar..." aria-label="Buscar lugares turísticos" oninput="filterCards()">
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Categorías de lugares">
+    <button class="tab active" role="tab" aria-selected="true" onclick="switchTab(this,'naturaleza')">🌿 Naturaleza</button>
+    <button class="tab" role="tab" aria-selected="false" onclick="switchTab(this,'historicos')">🏛 Históricos</button>
+  </div>
+
+  <div id="naturaleza" class="tab-panel active">
+    <div class="grid" id="naturaleza-grid">
+
+      <div class="card reveal" data-name="cristo rey" onclick="openModal('https://90minutos.co/wp-content/uploads/2025/02/MEDIDAS-90-4-2.jpg','Cristo Rey','Monumento icónico con una vista panorámica de 360° sobre toda la ciudad de Cali. Uno de los símbolos más reconocidos del Valle.','Camila','★★★★★','La vista desde arriba es impresionante, especialmente al atardecer donde se ve toda la ciudad iluminada.','Luis','★★★★☆','Muy buen lugar para fotos, aunque hay que subir con tiempo porque se llena bastante.')">
+        <div class="card-img-wrap">
+          <img src="https://90minutos.co/wp-content/uploads/2025/02/MEDIDAS-90-4-2.jpg" alt="Vista del monumento Cristo Rey en Cali" class="card-img" loading="lazy">
+          <span class="card-badge">Naturaleza</span>
+        </div>
+        <div class="card-body">
+          <div class="rating-badge">★ 4.9 · 2.3k reseñas</div>
+          <h4>Cristo Rey</h4>
+          <p>Monumento icónico con vista panorámica de 360° de Cali. Símbolo de la ciudad.</p>
+          <div class="reviews">
+            <div class="review"><div class="review-top"><span class="review-name">Camila</span><span class="stars">★★★★★</span></div><p>La vista desde arriba es impresionante, especialmente al atardecer.</p></div>
+            <div class="review"><div class="review-top"><span class="review-name">Luis</span><span class="stars">★★★★☆</span></div><p>Muy buen lugar para fotos, aunque hay que subir temprano.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-name="río pance" onclick="openModal('https://cdn.colombia.com/sdi/2012/12/20/rio-pance-1141161.jpg','Río Pance','Zona natural perfecta para descansar y refrescarse a las afueras de Cali. Ideal para familias y grupos de amigos.','Juan','★★★★★','El agua es súper fresca y el ambiente es tranquilo, ideal para desconectarse de la ciudad.','Sara','★★★★☆','Muy bonito, aunque recomiendo ir temprano porque después llega mucha gente.')">
+        <div class="card-img-wrap">
+          <img src="https://cdn.colombia.com/sdi/2012/12/20/rio-pance-1141161.jpg" alt="Río Pance zona natural Cali" class="card-img" loading="lazy">
+          <span class="card-badge">Naturaleza</span>
+        </div>
+        <div class="card-body">
+          <div class="rating-badge">★ 4.7 · 1.8k reseñas</div>
+          <h4>Río Pance</h4>
+          <p>Zona natural perfecta para descansar y refrescarse en las afueras de Cali.</p>
+          <div class="reviews">
+            <div class="review"><div class="review-top"><span class="review-name">Juan</span><span class="stars">★★★★★</span></div><p>El agua es súper fresca y el ambiente es tranquilo, ideal para desconectarse.</p></div>
+            <div class="review"><div class="review-top"><span class="review-name">Sara</span><span class="stars">★★★★☆</span></div><p>Muy bonito, recomiendo ir temprano porque después llega mucha gente.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-name="farallones" onclick="openModal('https://www.parquesnacionales.gov.co/wp-content/uploads/2025/04/PNN-FARALLONES-DE-CALI-FOTO-CRISTHIAN-ALFONSO-PIMIENTO-ORDON%CC%83EZ-10.jpg','Farallones de Cali','Parque Nacional Natural con una biodiversidad extraordinaria. Ideal para senderismo y ecoturismo en el corazón del Pacífico colombiano.','Laura','★★★★★','Es un lugar increíble para hacer senderismo, lleno de naturaleza y aire puro.','Diego','★★★★☆','Muy recomendado si te gusta la aventura, pero hay que ir bien preparado.')">
+        <div class="card-img-wrap">
+          <img src="https://www.parquesnacionales.gov.co/wp-content/uploads/2025/04/PNN-FARALLONES-DE-CALI-FOTO-CRISTHIAN-ALFONSO-PIMIENTO-ORDON%CC%83EZ-10.jpg" alt="Parque Nacional Farallones de Cali" class="card-img" loading="lazy">
+          <span class="card-badge">Ecoturismo</span>
+        </div>
+        <div class="card-body">
+          <div class="rating-badge">★ 4.8 · 3.1k reseñas</div>
+          <h4>Farallones de Cali</h4>
+          <p>Parque Natural con biodiversidad extraordinaria. Paraíso del senderismo y ecoturismo.</p>
+          <div class="reviews">
+            <div class="review"><div class="review-top"><span class="review-name">Laura</span><span class="stars">★★★★★</span></div><p>Un lugar increíble para senderismo, lleno de naturaleza y aire puro.</p></div>
+            <div class="review"><div class="review-top"><span class="review-name">Diego</span><span class="stars">★★★★☆</span></div><p>Muy recomendado si te gusta la aventura, ir bien preparado.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="historicos" class="tab-panel">
+    <div class="grid" id="historicos-grid">
+
+      <div class="card reveal" data-name="la ermita" onclick="openModal('https://image-tc.galaxy.tf/wijpeg-awynauyfmlk01df9uq5b4uczd/ermita-church_standard.jpg','La Ermita','Iglesia emblemática de Cali de estilo gótico construida a comienzos del siglo XX. Es uno de los íconos arquitectónicos más importantes de la ciudad.','Andrés','★★★★★','La arquitectura es hermosa, parece sacada de Europa, vale totalmente la visita.','Paula','★★★★☆','Muy bien conservada, además el entorno es muy agradable para caminar.')">
+        <div class="card-img-wrap">
+          <img src="https://image-tc.galaxy.tf/wijpeg-awynauyfmlk01df9uq5b4uczd/ermita-church_standard.jpg" alt="Iglesia La Ermita Cali" class="card-img" loading="lazy">
+          <span class="card-badge">Histórico</span>
+        </div>
+        <div class="card-body">
+          <div class="rating-badge">★ 4.9 · 4.2k reseñas</div>
+          <h4>La Ermita</h4>
+          <p>Iglesia gótica emblemática de Cali. Uno de los íconos arquitectónicos más importantes.</p>
+          <div class="reviews">
+            <div class="review"><div class="review-top"><span class="review-name">Andrés</span><span class="stars">★★★★★</span></div><p>La arquitectura es hermosa, parece sacada de Europa. Vale la visita.</p></div>
+            <div class="review"><div class="review-top"><span class="review-name">Paula</span><span class="stars">★★★★☆</span></div><p>Muy bien conservada, el entorno es muy agradable para caminar.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-name="la tertulia" onclick="openModal('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW00XoF0OewclUgSDxrOtgoqsAZTVPyuVHIA&s','La Tertulia','Museo de arte moderno y contemporáneo ubicado a orillas del río Cali. Alberga obras de artistas colombianos y latinoamericanos de gran relevancia.','Carlos','★★★★★','Excelente museo, las exposiciones son muy interesantes y diferentes.','Ana','★★★★☆','Buen lugar cultural, perfecto para aprender y pasar una tarde tranquila.')">
+        <div class="card-img-wrap">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW00XoF0OewclUgSDxrOtgoqsAZTVPyuVHIA&s" alt="Museo La Tertulia Cali" class="card-img" loading="lazy">
+          <span class="card-badge">Cultura</span>
+        </div>
+        <div class="card-body">
+          <div class="rating-badge">★ 4.7 · 2.6k reseñas</div>
+          <h4>La Tertulia</h4>
+          <p>Museo de arte moderno a orillas del río Cali. Arte colombiano y latinoamericano.</p>
+          <div class="reviews">
+            <div class="review"><div class="review-top"><span class="review-name">Carlos</span><span class="stars">★★★★★</span></div><p>Excelente museo, las exposiciones son muy interesantes y variadas.</p></div>
+            <div class="review"><div class="review-top"><span class="review-name">Ana</span><span class="stars">★★★★☆</span></div><p>Perfecto para aprender y pasar una tarde tranquila.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-name="plaza caicedo" onclick="openModal('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/75/5b/23/het-plein-ligt-er-zeer.jpg','Plaza de Caicedo','Centro histórico de Cali y corazón de la ciudad. Rodeada de edificios coloniales e históricos, es el punto de encuentro de la vida caleña.','Mateo','★★★★★','Es el corazón de la ciudad, siempre hay movimiento y actividades culturales.','Luisa','★★★★☆','Bonito lugar para conocer la historia de Cali y tomar fotos.')">
+        <div class="card-img-wrap">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/75/5b/23/het-plein-ligt-er-zeer.jpg" alt="Plaza de Caicedo centro histórico Cali" class="card-img" loading="lazy">
+          <span class="card-badge">Histórico</span>
+        </div>
+        <div class="card-body">
+          <div class="rating-badge">★ 4.6 · 3.8k reseñas</div>
+          <h4>Plaza de Caicedo</h4>
+          <p>Centro histórico y corazón de la ciudad. Rodeada de edificios coloniales e históricos.</p>
+          <div class="reviews">
+            <div class="review"><div class="review-top"><span class="review-name">Mateo</span><span class="stars">★★★★★</span></div><p>El corazón de la ciudad, siempre hay movimiento y actividades culturales.</p></div>
+            <div class="review"><div class="review-top"><span class="review-name">Luisa</span><span class="stars">★★★★☆</span></div><p>Bonito lugar para conocer la historia de Cali y tomar fotos.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GASTRONOMÍA -->
+<section id="gastronomia" class="section" style="background:var(--bg2);" aria-labelledby="gastro-title">
+  <div class="section-header reveal">
+    <span class="section-label">🍽 Sabores</span>
+    <h2 id="gastro-title">Gastronomía Valluna</h2>
+    <p>Los sabores del Valle del Cauca son únicos: una mezcla de tradición, ingredientes frescos y sazón inconfundible.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal" onclick="openModal('https://media-cdn.tripadvisor.com/media/photo-s/12/7a/2c/04/sancocho-valluno.jpg','Sancocho Valluno','El plato más emblemático de la cocina valluna. Una sopa contundente hecha con gallina criolla, yuca, plátano y mazorca, cocinada a fuego lento.','Andrés','★★★★★','Tiene un sabor muy casero, se siente la tradición en cada cucharada.','Marta','★★★★☆','Muy rico, especialmente cuando lo acompañan con arroz y aguacate.')">
+      <div class="card-img-wrap">
+        <img src="https://media-cdn.tripadvisor.com/media/photo-s/12/7a/2c/04/sancocho-valluno.jpg" alt="Sancocho Valluno plato típico" class="card-img" loading="lazy">
+        <span class="card-badge">Plato típico</span>
+      </div>
+      <div class="card-body">
+        <div class="rating-badge">★ 4.9 · Favorito local</div>
+        <h4>Sancocho Valluno</h4>
+        <p>El plato más emblemático de la cocina valluna. Gallina, yuca, plátano y mazorca.</p>
+        <div class="reviews">
+          <div class="review"><div class="review-top"><span class="review-name">Andrés</span><span class="stars">★★★★★</span></div><p>Sabor muy casero, se siente la tradición en cada cucharada.</p></div>
+          <div class="review"><div class="review-top"><span class="review-name">Marta</span><span class="stars">★★★★☆</span></div><p>Muy rico con arroz y aguacate.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" onclick="openModal('https://cdn.inoutdelivery.com/ppc.inoutdelivery.com/lg/1754144595462-EMPANADAS%20VALLUNAS.jpg','Empanadas Vallunas','Las empanadas vallunas son crujientes y doradas, rellenas de papa y carne molida. Se comen con ají de maní y son el snack perfecto a cualquier hora.','Daniela','★★★★★','Crujientes por fuera y jugosas por dentro, con ají quedan perfectas.','Luis','★★★★☆','Muy buenas para un snack rápido, totalmente recomendadas.')">
+      <div class="card-img-wrap">
+        <img src="https://cdn.inoutdelivery.com/ppc.inoutdelivery.com/lg/1754144595462-EMPANADAS%20VALLUNAS.jpg" alt="Empanadas vallunas fritas" class="card-img" loading="lazy">
+        <span class="card-badge">Snack</span>
+      </div>
+      <div class="card-body">
+        <div class="rating-badge">★ 4.8 · Infaltable</div>
+        <h4>Empanadas Vallunas</h4>
+        <p>Crujientes y doradas, rellenas de papa y carne. Con ají de maní son irresistibles.</p>
+        <div class="reviews">
+          <div class="review"><div class="review-top"><span class="review-name">Daniela</span><span class="stars">★★★★★</span></div><p>Crujientes por fuera, jugosas por dentro. Con ají son perfectas.</p></div>
+          <div class="review"><div class="review-top"><span class="review-name">Luis</span><span class="stars">★★★★☆</span></div><p>Muy buenas para un snack rápido.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" onclick="openModal('https://i.pinimg.com/736x/b5/9c/7b/b59c7b4546c904a4cc13da2fe5ea2dd9.jpg','Cholado Caleño','El postre más fresco y colorido de Cali. Hielo raspado bañado en jugos de frutas tropicales, leche condensada y frutas frescas. Perfecto para el calor.','Mariana','★★★★★','Súper refrescante, perfecto para el calor de Cali.','Pedro','★★★★☆','Muy dulce pero delicioso, ideal después de caminar.')">
+      <div class="card-img-wrap">
+        <img src="https://i.pinimg.com/736x/b5/9c/7b/b59c7b4546c904a4cc13da2fe5ea2dd9.jpg" alt="Cholado caleño postre frío" class="card-img" loading="lazy">
+        <span class="card-badge">Postre</span>
+      </div>
+      <div class="card-body">
+        <div class="rating-badge">★ 4.9 · Refrescante</div>
+        <h4>Cholado Caleño</h4>
+        <p>Hielo raspado con frutas tropicales y leche condensada. El refresco más caleño.</p>
+        <div class="reviews">
+          <div class="review"><div class="review-top"><span class="review-name">Mariana</span><span class="stars">★★★★★</span></div><p>Súper refrescante, perfecto para el calor de Cali.</p></div>
+          <div class="review"><div class="review-top"><span class="review-name">Pedro</span><span class="stars">★★★★☆</span></div><p>Muy dulce pero delicioso, ideal después de caminar.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CULTURA -->
+<section id="cultura" class="section" aria-labelledby="cultura-title">
+  <div class="section-header reveal">
+    <span class="section-label">🎶 Tradición</span>
+    <h2 id="cultura-title">Cultura & Tradición</h2>
+    <p>Cali vibra con su identidad única: la salsa, las fiestas y las artesanías hacen de esta ciudad un destino irrepetible.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal" onclick="openModal('https://www.corfecali.com.co/wp-content/uploads/2025/12/97f278e3-55fe-4759-a3b4-2d3a8a86361d-1024x683.jpg','Feria de Cali','El evento cultural más importante de Cali, celebrado del 25 al 30 de diciembre. Música, salsa, desfiles y la esencia caleña en su máximo esplendor.','Diego','★★★★★','La energía es increíble, hay música, baile y mucha cultura en cada rincón.','Ana','★★★★☆','Muy divertida, aunque hay que planear bien para disfrutarla al máximo.')">
+      <div class="card-img-wrap">
+        <img src="https://www.corfecali.com.co/wp-content/uploads/2025/12/97f278e3-55fe-4759-a3b4-2d3a8a86361d-1024x683.jpg" alt="Feria de Cali desfile" class="card-img" loading="lazy">
+        <span class="card-badge">Evento</span>
+      </div>
+      <div class="card-body">
+        <div class="rating-badge">★ 5.0 · Evento del año</div>
+        <h4>Feria de Cali</h4>
+        <p>El evento cultural más importante de Cali cada diciembre. Salsa, música y tradición.</p>
+        <div class="reviews">
+          <div class="review"><div class="review-top"><span class="review-name">Diego</span><span class="stars">★★★★★</span></div><p>La energía es increíble, hay música, baile y cultura en cada rincón.</p></div>
+          <div class="review"><div class="review-top"><span class="review-name">Ana</span><span class="stars">★★★★☆</span></div><p>Muy divertida, hay que planear bien para disfrutarla.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" onclick="openModal('https://files.lafm.com.co/assets/public/2024-10/cali_1.jpg','Salsa Caleña','Cali es la capital mundial de la salsa. El estilo caleño es único: pasos rápidos, elegancia y alegría. Las salsotecas del Barrio Juanchito son legendarias.','Laura','★★★★★','El ambiente de salsa en Cali es único, se siente en todas partes.','Pedro','★★★★☆','Muy buena experiencia, incluso si no sabes bailar.')">
+      <div class="card-img-wrap">
+        <img src="https://files.lafm.com.co/assets/public/2024-10/cali_1.jpg" alt="Bailarines de salsa caleña" class="card-img" loading="lazy">
+        <span class="card-badge">Identidad</span>
+      </div>
+      <div class="card-body">
+        <div class="rating-badge">★ 5.0 · Capital mundial</div>
+        <h4>Salsa Caleña</h4>
+        <p>Cali es la capital mundial de la salsa. Pasos únicos, alegría y tradición inigualable.</p>
+        <div class="reviews">
+          <div class="review"><div class="review-top"><span class="review-name">Laura</span><span class="stars">★★★★★</span></div><p>El ambiente de salsa en Cali es único, se siente en todas partes.</p></div>
+          <div class="review"><div class="review-top"><span class="review-name">Pedro</span><span class="stars">★★★★☆</span></div><p>Muy buena experiencia, incluso si no sabes bailar.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" onclick="openModal('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH-VNlNGICLMeVvtG_EkOmyjqE2Ki9iCjcgg&s','Artesanías del Valle','Los artesanos del Valle del Cauca crean piezas únicas en tejido, cerámica y madera. Cada obra refleja la identidad cultural de la región.','Juan','★★★★★','Se nota el trabajo artesanal, cada pieza es única y especial.','Ana','★★★★☆','Muy bonitas, ideales como recuerdo auténtico del Valle.')">
+      <div class="card-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH-VNlNGICLMeVvtG_EkOmyjqE2Ki9iCjcgg&s" alt="Artesanías del Valle del Cauca" class="card-img" loading="lazy">
+        <span class="card-badge">Arte</span>
+      </div>
+      <div class="card-body">
+        <div class="rating-badge">★ 4.8 · Hecho a mano</div>
+        <h4>Artesanías del Valle</h4>
+        <p>Tejidos, cerámicas y madera hechas a mano. Cada pieza refleja la identidad del Valle.</p>
+        <div class="reviews">
+          <div class="review"><div class="review-top"><span class="review-name">Juan</span><span class="stars">★★★★★</span></div><p>Se nota el trabajo artesanal, cada pieza es única.</p></div>
+          <div class="review"><div class="review-top"><span class="review-name">Ana</span><span class="stars">★★★★☆</span></div><p>Muy bonitas, ideales como recuerdo auténtico.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RUTAS -->
+<section id="rutas" class="section" style="background:var(--bg2);" aria-labelledby="rutas-title">
+  <div class="section-header reveal">
+    <span class="section-label">🗺 Explorar</span>
+    <h2 id="rutas-title">Rutas Turísticas</h2>
+    <p>Planea tu visita con estas rutas pensadas para diferentes ritmos y gustos de viaje.</p>
+  </div>
+
+  <div class="rutas-grid reveal">
+    <div class="ruta-card">
+      <div class="ruta-icon">🌿</div>
+      <h4>Ruta de la Naturaleza</h4>
+      <p>Río Pance → Farallones → Lago Calima. Un recorrido entre agua, montaña y selva.</p>
+      <div class="ruta-meta"><span class="ruta-tag">2 días</span><span class="ruta-tag">Ecoturismo</span><span class="ruta-tag">Aventura</span></div>
+    </div>
+    <div class="ruta-card">
+      <div class="ruta-icon">🏛</div>
+      <h4>Ruta Histórica</h4>
+      <p>La Ermita → Plaza Caicedo → La Tertulia → Barrio San Antonio. Historia en cada paso.</p>
+      <div class="ruta-meta"><span class="ruta-tag">1 día</span><span class="ruta-tag">Historia</span><span class="ruta-tag">Arte</span></div>
+    </div>
+    <div class="ruta-card">
+      <div class="ruta-icon">🎶</div>
+      <h4>Ruta de la Salsa</h4>
+      <p>Barrio Juanchito → Tin Tin Deo → Zaperoco. La noche caleña en su máxima expresión.</p>
+      <div class="ruta-meta"><span class="ruta-tag">Nocturna</span><span class="ruta-tag">Salsa</span><span class="ruta-tag">Cultura</span></div>
+    </div>
+    <div class="ruta-card">
+      <div class="ruta-icon">🍽</div>
+      <h4>Ruta Gastronómica</h4>
+      <p>Mercado Galería → Restaurantes del Centro → Sancochos de la 44. Sabores auténticos.</p>
+      <div class="ruta-meta"><span class="ruta-tag">Gastronomía</span><span class="ruta-tag">Local</span></div>
+    </div>
+  </div>
+
+  <div class="map-container reveal" role="region" aria-label="Mapa de Cali, Valle del Cauca">
+    <iframe
+      src="https://www.google.com/maps?q=Cali,Valle+del+Cauca&output=embed"
+      title="Mapa de Cali Valle del Cauca"
+      loading="lazy"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-logo">Explora Valle</div>
+  <p>Descubre la magia del Valle del Cauca · Colombia 🇨🇴</p>
+  <div class="footer-links">
+    <a href="#lugares">Lugares</a>
+    <a href="#gastronomia">Gastronomía</a>
+    <a href="#cultura">Cultura</a>
+    <a href="#rutas">Rutas</a>
+  </div>
+  <p style="margin-top:16px;font-size:12px;">
+    Jeremy Alejandro Balanta Corrales · UNAD<br>
+    <span style="opacity:.5;">Proyecto multimedia · Valle del Cauca</span>
+  </p>
+</footer>
+
+<script>
+// ===== TEMA =====
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const btn=document.getElementById('theme-btn');
+  btn.textContent=document.body.classList.contains('light')?'🌙':'☀️';
+  showToast(document.body.classList.contains('light')?'☀️ Modo claro activado':'🌙 Modo oscuro activado');
+}
+
+// ===== TABS =====
+function switchTab(btn,panelId){
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ===== BÚSQUEDA =====
+function filterCards(){
+  const q=document.getElementById('search-input').value.toLowerCase();
+  document.querySelectorAll('.card[data-name]').forEach(c=>{
+    const show=!q||c.dataset.name.includes(q);
+    c.style.display=show?'':'none';
+  });
+}
+
+// ===== MODAL =====
+function openModal(img,title,desc,n1,s1,r1,n2,s2,r2){
+  document.getElementById('modal-img').src=img;
+  document.getElementById('modal-img').alt=title;
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-desc').textContent=desc;
+  document.getElementById('modal-reviews').innerHTML=`
+    <div class="reviews">
+      <div class="review"><div class="review-top"><span class="review-name">${n1}</span><span class="stars">${s1}</span></div><p>${r1}</p></div>
+      <div class="review"><div class="review-top"><span class="review-name">${n2}</span><span class="stars">${s2}</span></div><p>${r2}</p></div>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// ===== TOAST =====
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ===== BACK TO TOP =====
+window.addEventListener('scroll',()=>{
+  document.getElementById('back-top').classList.toggle('visible',window.scrollY>400);
+});
+
+// ===== REVEAL ON SCROLL =====
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ===== TRADUCCIÓN GOOGLE =====
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'es',autoDisplay:false},'google_translate_element');
+}
+function translatePage(){
+  const select=document.querySelector('.goog-te-combo');
+  if(select){select.value='en';select.dispatchEvent(new Event('change'));showToast('🌐 Traduciendo al inglés...');}
+  else{showToast('⏳ Cargando traductor...');}
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
